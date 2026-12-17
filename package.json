@@ -2,6 +2,15 @@
   "name": "codemode-repl",
   "version": "0.1.0",
   "description": "Standalone, hardened JavaScript Code Mode REPL library and CLI",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bad3r/codemode-repl.git"
+  },
+  "homepage": "https://github.com/Bad3r/codemode-repl#readme",
+  "bugs": {
+    "url": "https://github.com/Bad3r/codemode-repl/issues"
+  },
   "type": "module",
   "main": "./src/index.ts",
   "exports": {

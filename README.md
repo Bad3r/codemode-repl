@@ -91,3 +91,7 @@ bun run src/cli.ts
 - `src/runtime/` — `Repl` coordinator, `TurnQueue`, `OpDispatcher`, `TimerRegistry`, pause-aware deadlines, and `EvalLedger`
 - `src/adapters/` — Pluggable `HostAdapters` plus built-in local shell, local filesystem, and tool discovery adapters
 - `src/formatting/` — `<repl-output>` XML/text formatters and prompt/declaration builders
+
+## License
+
+Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`).
