@@ -80,17 +80,77 @@ bun run src/cli.ts --print-prompt
 bun run src/cli.ts
 ```
 
+## Installation
+
+### Try Without Installing
+
+```bash
+nix run github:Bad3r/codemode-repl -- --help
+nix run github:Bad3r/codemode-repl -- -e "const x = 21; x * 2"
+```
+
+### Using Nix Flakes (Recommended)
+
+Add `codemode-repl` to your system configuration:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    codemode-repl = {
+      url = "github:Bad3r/codemode-repl";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  # In your NixOS system packages:
+  environment.systemPackages = [
+    inputs.codemode-repl.packages.${pkgs.stdenv.hostPlatform.system}.codemode-repl
+  ];
+}
+```
+
+### Platform Support
+
+- `x86_64-linux`
+- `aarch64-linux`
+- `aarch64-darwin`
+
+## Development
+
+### Setup Development Environment
+
+Enter the flake development shell (`devshell.nix`) directly:
+
+```bash
+nix develop
+```
+
+### Building and Testing
+
+```bash
+# Run unit and integration tests
+bun test
+
+# Run the CLI from source
+bun run src/cli.ts -e "21 * 2"
+
+# Build and run the Nix package
+nix build
+nix run . -- --help
+```
+
 ## Architecture
 
-- `assets/preludes/` — VM-side preludes (`bunlink`, `kernel`, `shell`, `file`, `running`)
-- `assets/declarations/` — Built-in `.d.ts` declarations for bash/powershell sync/async modes
-- `src/parser/` — Self-contained ESTree parser and AST walker
-- `src/vm/` — Context isolation, SES-style intrinsic hardening, `BunLinkEngine`, and engine self-checks
-- `src/protocol/` — Structured cross-realm codec and op schema validator
-- `src/compiler/` — AST step/raw instrumentation, top-level-`await` transpilation, global-overwrite checks, unset-variable tracking, and stack mapping
-- `src/runtime/` — `Repl` coordinator, `TurnQueue`, `OpDispatcher`, `TimerRegistry`, pause-aware deadlines, and `EvalLedger`
-- `src/adapters/` — Pluggable `HostAdapters` plus built-in local shell, local filesystem, and tool discovery adapters
-- `src/formatting/` — `<repl-output>` XML/text formatters and prompt/declaration builders
+- `assets/preludes/`: VM-side preludes (`bunlink`, `kernel`, `shell`, `file`, `running`)
+- `assets/declarations/`: Built-in `.d.ts` declarations for bash/powershell sync/async modes
+- `src/parser/`: Self-contained ESTree parser and AST walker
+- `src/vm/`: Context isolation, SES-style intrinsic hardening, `BunLinkEngine`, and engine self-checks
+- `src/protocol/`: Structured cross-realm codec and op schema validator
+- `src/compiler/`: AST step/raw instrumentation, top-level-`await` transpilation, global-overwrite checks, unset-variable tracking, and stack mapping
+- `src/runtime/`: `Repl` coordinator, `TurnQueue`, `OpDispatcher`, `TimerRegistry`, pause-aware deadlines, and `EvalLedger`
+- `src/adapters/: Pluggable `HostAdapters` plus built-in local shell, local filesystem, and tool discovery adapters
+- `src/formatting/`: `<repl-output>` XML/text formatters and prompt/declaration builders
 
 ## License
 
